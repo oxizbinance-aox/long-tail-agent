@@ -1,0 +1,20 @@
+{
+  "description": "Autonomous agent that monitors long-tail Solana tokens with the CoinGecko API, scores them in code, and anchors paper decisions as Solana devnet memo transactions with a hash-chained audit trail. Superteam x CoinGecko Long Tail hackathon, AI Agents track.",
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "long-tail-agent",
+  "private": true,
+  "scripts": {
+    "demo": "node src/demo.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "dashboard": "node src/dashboard.ts",
+    "devnet": "node src/devnet-cli.ts"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

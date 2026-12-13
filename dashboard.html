@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Tail Agent — Dashboard</title>
+<style>
+  :root{color-scheme:dark;--bg:#0b0f14;--panel:#131a22;--line:#22303d;--text:#e8f0f2;--muted:#93a7b4;--buy:#2ee6a8;--watch:#ffd166;--exit:#ff7a90;--ignore:#7d8b96}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+  main{max-width:1180px;margin:0 auto;padding:32px 20px 56px}
+  h1{font-size:32px;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 8px}
+  .source{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--watch);font-size:13px;margin-bottom:24px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:28px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .stat b{font-size:26px;display:block}.stat span{color:var(--muted);font-size:13px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .card header{display:flex;justify-content:space-between;align-items:start}
+  .card h3{margin:0;font-size:20px}.card header p{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .score{font-size:30px;font-weight:700}.score small{font-size:13px;color:var(--muted)}
+  .buy{color:var(--buy)}.watch{color:var(--watch)}.exit{color:var(--exit)}.ignore{color:var(--ignore)}
+  .badge{display:inline-block;margin:10px 0;padding:3px 10px;border:1px solid currentColor;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em}
+  .flags span{display:inline-block;background:#3a1620;color:var(--exit);border-radius:6px;padding:2px 8px;font-size:11px;margin:0 6px 8px 0}
+  dl{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:8px 0 14px}
+  dt{color:var(--muted);font-size:12px}dd{margin:0;font-weight:600}
+  .comp{display:grid;grid-template-columns:118px 1fr 36px;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin:4px 0}
+  .bar{background:#0b0f14;border-radius:99px;height:7px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2ee6a8,#37b6ff)}
+  .reasons{color:var(--muted);font-size:13px;margin:12px 0 0}
+  h2{margin:36px 0 12px}table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}th{color:var(--muted);font-weight:600}
+  .mono{font-family:ui-monospace,monospace;font-size:12px}footer{color:var(--muted);font-size:13px;margin-top:32px}
+</style></head><body><main>
+  <h1>Long Tail Agent</h1>
+  <p class="sub">Autonomous long-tail Solana token monitor — transparent in-code scoring, paper decisions, devnet-only actions, hash-chained audit trail. Powered by CoinGecko API.</p>
+  <div class="source">LIVE — CoinGecko API · actions simulated (set SOLANA_SEND_MEMOS=true for real devnet memos) · generated 2026-12-13T11:24:20.100Z</div>
+  
+  <section class="stats">
+    <div class="stat"><b>20</b><span>tokens polled</span></div>
+    <div class="stat"><b>1</b><span>paper buys</span></div>
+    <div class="stat"><b>4</b><span>watch</span></div>
+    <div class="stat"><b>1</b><span>held paper positions</span></div>
+    <div class="stat"><b>42</b><span>audit entries · chain valid ✓</span></div>
+  </section>
+  <div class="grid">
+    <article class="card">
+      <header>
+        <div><h3>AgenC</h3><p>AgenC</p></div>
+        <div class="score buy">72<small>/100</small></div>
+      </header>
+      <div class="badge buy">PAPER BUY</div>
+      
+      <dl>
+        <div><dt>Price</dt><dd>$0.001643</dd></div>
+        <div><dt>Liquidity</dt><dd>$150,360</dd></div>
+        <div><dt>Volume 24h</dt><dd>$188,727</dd></div>
+        <div><dt>Price 24h</dt><dd>26.8%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>3325 / 1733</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:57%"></i></div>
+        <b>0.57</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:81%"></i></div>
+        <b>0.81</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:78%"></i></div>
+        <b>0.78</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:95%"></i></div>
+        <b>0.95</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:66%"></i></div>
+        <b>0.66</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=72 · score &gt;= buy threshold 72</p>
+    </article>
+    <article class="card">
+      <header>
+        <div><h3>PENGUIN</h3><p>PENGUIN</p></div>
+        <div class="score watch">69<small>/100</small></div>
+      </header>
+      <div class="badge watch">WATCH</div>
+      
+      <dl>
+        <div><dt>Price</dt><dd>$0.0009553</dd></div>
+        <div><dt>Liquidity</dt><dd>$168,264</dd></div>
+        <div><dt>Volume 24h</dt><dd>$402,226</dd></div>
+        <div><dt>Price 24h</dt><dd>42.0%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>2528 / 2243</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:59%"></i></div>
+        <b>0.59</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:53%"></i></div>
+        <b>0.53</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:99%"></i></div>
+        <b>0.99</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:99%"></i></div>
+        <b>0.99</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:53%"></i></div>
+        <b>0.53</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=69 · score &gt;= watch threshold 55</p>
+    </article>
+    <article class="card">
+      <header>
+        <div><h3>mihao</h3><p>mihao</p></div>
+        <div class="score watch">61<small>/100</small></div>
+      </header>
+      <div class="badge watch">WATCH</div>
+      
+      <dl>
+        <div><dt>Price</dt><dd>$0.003231</dd></div>
+        <div><dt>Liquidity</dt><dd>$215,961</dd></div>
+        <div><dt>Volume 24h</dt><dd>$373,840</dd></div>
+        <div><dt>Price 24h</dt><dd>4.9%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>2858 / 1961</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:63%"></i></div>
+        <b>0.63</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:69%"></i></div>
+        <b>0.69</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:42%"></i></div>
+        <b>0.42</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:80%"></i></div>
+        <b>0.80</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:59%"></i></div>
+        <b>0.59</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=61 · score &gt;= watch threshold 55</p>
+    </article>
+    <article class="card">
+      <header>
+        <div><h3>TripleT</h3><p>TripleT</p></div>
+        <div class="score watch">59<small>/100</small></div>
+      </header>
+      <div class="badge watch">WATCH</div>
+      
+      <dl>
+        <div><dt>Price</dt><dd>$0.002018</dd></div>
+        <div><dt>Liquidity</dt><dd>$251,013</dd></div>
+        <div><dt>Volume 24h</dt><dd>$64,600</dd></div>
+        <div><dt>Price 24h</dt><dd>0.6%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>541 / 496</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:65%"></i></div>
+        <b>0.65</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:51%"></i></div>
+        <b>0.51</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:34%"></i></div>
+        <b>0.34</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:98%"></i></div>
+        <b>0.98</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:52%"></i></div>
+        <b>0.52</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=59 · score &gt;= watch threshold 55</p>
+    </article>
+    <article class="card">
+      <header>
+        <div><h3>SI</h3><p>SI</p></div>
+        <div class="score watch">59<small>/100</small></div>
+      </header>
+      <div class="badge watch">WATCH</div>
+      <div class="flags"><span>SELL_PRESSURE</span></div>
+      <dl>
+        <div><dt>Price</dt><dd>$0.01639</dd></div>
+        <div><dt>Liquidity</dt><dd>$479,608</dd></div>
+        <div><dt>Volume 24h</dt><dd>$179,195</dd></div>
+        <div><dt>Price 24h</dt><dd>-7.8%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>303 / 643</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:76%"></i></div>
+        <b>0.76</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:75%"></i></div>
+        <b>0.75</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:20%"></i></div>
+        <b>0.20</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:85%"></i></div>
+        <b>0.85</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:32%"></i></div>
+        <b>0.32</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=59 · score &gt;= watch threshold 55</p>
+    </article>
+    <article class="card">
+      <header>
+        <div><h3>LAURA</h3><p>LAURA</p></div>
+        <div class="score ignore">49<small>/100</small></div>
+      </header>
+      <div class="badge ignore">IGNORE</div>
+      
+      <dl>
+        <div><dt>Price</dt><dd>$0.0008472</dd></div>
+        <div><dt>Liquidity</dt><dd>$88,362</dd></div>
+        <div><dt>Volume 24h</dt><dd>$326,301</dd></div>
+        <div><dt>Price 24h</dt><dd>20.8%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>1940 / 1438</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:48%"></i></div>
+        <b>0.48</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:20%"></i></div>
+        <b>0.20</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:68%"></i></div>
+        <b>0.68</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:61%"></i></div>
+        <b>0.61</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:57%"></i></div>
+        <b>0.57</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=49 · below watch threshold</p>
+    </article>
+    <article class="card">
+      <header>
+        <div><h3>Punch</h3><p>Punch</p></div>
+        <div class="score ignore">45<small>/100</small></div>
+      </header>
+      <div class="badge ignore">IGNORE</div>
+      
+      <dl>
+        <div><dt>Price</dt><dd>$0.001641</dd></div>
+        <div><dt>Liquidity</dt><dd>$281,163</dd></div>
+        <div><dt>Volume 24h</dt><dd>$1,558,180</dd></div>
+        <div><dt>Price 24h</dt><dd>-38.8%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>9577 / 6868</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:67%"></i></div>
+        <b>0.67</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:98%"></i></div>
+        <b>0.98</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:58%"></i></div>
+        <b>0.58</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=45 · below watch threshold</p>
+    </article>
+    <article class="card">
+      <header>
+        <div><h3>BEAT</h3><p>BEAT</p></div>
+        <div class="score ignore">44<small>/100</small></div>
+      </header>
+      <div class="badge ignore">IGNORE</div>
+      <div class="flags"><span>VERY_NEW</span></div>
+      <dl>
+        <div><dt>Price</dt><dd>$0.001289</dd></div>
+        <div><dt>Liquidity</dt><dd>$103,227</dd></div>
+        <div><dt>Volume 24h</dt><dd>$5,486,382</dd></div>
+        <div><dt>Price 24h</dt><dd>49.3%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>77959 / 72110</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:51%"></i></div>
+        <b>0.51</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:95%"></i></div>
+        <b>0.95</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:27%"></i></div>
+        <b>0.27</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:52%"></i></div>
+        <b>0.52</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=44 · below watch threshold</p>
+    </article>
+    <article class="card">
+      <header>
+        <div><h3>JOB</h3><p>JOB</p></div>
+        <div class="score ignore">40<small>/100</small></div>
+      </header>
+      <div class="badge ignore">IGNORE</div>
+      
+      <dl>
+        <div><dt>Price</dt><dd>$0.002111</dd></div>
+        <div><dt>Liquidity</dt><dd>$165,902</dd></div>
+        <div><dt>Volume 24h</dt><dd>$1,091,974</dd></div>
+        <div><dt>Price 24h</dt><dd>-15.5%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>9970 / 8297</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:58%"></i></div>
+        <b>0.58</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:7%"></i></div>
+        <b>0.07</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:79%"></i></div>
+        <b>0.79</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:55%"></i></div>
+        <b>0.55</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=40 · below watch threshold</p>
+    </article>
+    <article class="card">
+      <header>
+        <div><h3>TWO</h3><p>TWO</p></div>
+        <div class="score ignore">32<small>/100</small></div>
+      </header>
+      <div class="badge ignore">IGNORE</div>
+      
+      <dl>
+        <div><dt>Price</dt><dd>$0.001169</dd></div>
+        <div><dt>Liquidity</dt><dd>$90,500</dd></div>
+        <div><dt>Volume 24h</dt><dd>$630,697</dd></div>
+        <div><dt>Price 24h</dt><dd>-27.4%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>4316 / 4497</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:48%"></i></div>
+        <b>0.48</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:54%"></i></div>
+        <b>0.54</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:49%"></i></div>
+        <b>0.49</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=32 · below watch threshold</p>
+    </article>
+    <article class="card">
+      <header>
+        <div><h3>Krillion</h3><p>Krillion</p></div>
+        <div class="score ignore">32<small>/100</small></div>
+      </header>
+      <div class="badge ignore">IGNORE</div>
+      <div class="flags"><span>VERY_NEW</span></div>
+      <dl>
+        <div><dt>Price</dt><dd>$0.00002846</dd></div>
+        <div><dt>Liquidity</dt><dd>$10,981</dd></div>
+        <div><dt>Volume 24h</dt><dd>$958,538</dd></div>
+        <div><dt>Price 24h</dt><dd>24.6%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>16570 / 13253</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:13%"></i></div>
+        <b>0.13</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:74%"></i></div>
+        <b>0.74</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:20%"></i></div>
+        <b>0.20</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:56%"></i></div>
+        <b>0.56</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=32 · below watch threshold</p>
+    </article>
+    <article class="card">
+      <header>
+        <div><h3>ZK256</h3><p>ZK256</p></div>
+        <div class="score ignore">32<small>/100</small></div>
+      </header>
+      <div class="badge ignore">IGNORE</div>
+      <div class="flags"><span>VERY_NEW</span></div>
+      <dl>
+        <div><dt>Price</dt><dd>$0.00004636</dd></div>
+        <div><dt>Liquidity</dt><dd>$14,932</dd></div>
+        <div><dt>Volume 24h</dt><dd>$1,878,170</dd></div>
+        <div><dt>Price 24h</dt><dd>104.1%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>29440 / 22722</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:18%"></i></div>
+        <b>0.18</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:68%"></i></div>
+        <b>0.68</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:20%"></i></div>
+        <b>0.20</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:56%"></i></div>
+        <b>0.56</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=32 · below watch threshold</p>
+    </article>
+    <article class="card">
+      <header>
+        <div><h3>hacked</h3><p>hacked</p></div>
+        <div class="score ignore">31<small>/100</small></div>
+      </header>
+      <div class="badge ignore">IGNORE</div>
+      
+      <dl>
+        <div><dt>Price</dt><dd>$0.0001832</dd></div>
+        <div><dt>Liquidity</dt><dd>$30,663</dd></div>
+        <div><dt>Volume 24h</dt><dd>$384,485</dd></div>
+        <div><dt>Price 24h</dt><dd>-50.1%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>4889 / 4002</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:30%"></i></div>
+        <b>0.30</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:69%"></i></div>
+        <b>0.69</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:55%"></i></div>
+        <b>0.55</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=31 · below watch threshold</p>
+    </article>
+    <article class="card">
+      <header>
+        <div><h3>CALYPSO</h3><p>CALYPSO</p></div>
+        <div class="score ignore">30<small>/100</small></div>
+      </header>
+      <div class="badge ignore">IGNORE</div>
+      <div class="flags"><span>VERY_NEW</span></div>
+      <dl>
+        <div><dt>Price</dt><dd>$0.001236</dd></div>
+        <div><dt>Liquidity</dt><dd>$117,815</dd></div>
+        <div><dt>Volume 24h</dt><dd>$2,134,341</dd></div>
+        <div><dt>Price 24h</dt><dd>-15.8%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>12942 / 11816</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:53%"></i></div>
+        <b>0.53</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:7%"></i></div>
+        <b>0.07</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:27%"></i></div>
+        <b>0.27</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:52%"></i></div>
+        <b>0.52</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=30 · below watch threshold</p>
+    </article>
+    <article class="card">
+      <header>
+        <div><h3>ADAM</h3><p>ADAM</p></div>
+        <div class="score ignore">30<small>/100</small></div>
+      </header>
+      <div class="badge ignore">IGNORE</div>
+      <div class="flags"><span>BLOW_OFF_TOP</span><span>VERY_NEW</span></div>
+      <dl>
+        <div><dt>Price</dt><dd>$0.0002627</dd></div>
+        <div><dt>Liquidity</dt><dd>$49,414</dd></div>
+        <div><dt>Volume 24h</dt><dd>$1,203,089</dd></div>
+        <div><dt>Price 24h</dt><dd>378.3%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>9963 / 8246</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:38%"></i></div>
+        <b>0.38</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:20%"></i></div>
+        <b>0.20</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:27%"></i></div>
+        <b>0.27</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:55%"></i></div>
+        <b>0.55</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=30 · vetoed by hard risk flag(s): BLOW_OFF_TOP</p>
+    </article>
+    <article class="card">
+      <header>
+        <div><h3>TA</h3><p>TA</p></div>
+        <div class="score ignore">27<small>/100</small></div>
+      </header>
+      <div class="badge ignore">IGNORE</div>
+      <div class="flags"><span>VERY_NEW</span></div>
+      <dl>
+        <div><dt>Price</dt><dd>$0.0002527</dd></div>
+        <div><dt>Liquidity</dt><dd>$40,682</dd></div>
+        <div><dt>Volume 24h</dt><dd>$1,153,253</dd></div>
+        <div><dt>Price 24h</dt><dd>-16.0%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>16359 / 13306</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:35%"></i></div>
+        <b>0.35</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:7%"></i></div>
+        <b>0.07</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:27%"></i></div>
+        <b>0.27</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:55%"></i></div>
+        <b>0.55</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=27 · below watch threshold</p>
+    </article>
+    <article class="card">
+      <header>
+        <div><h3>CONCENTRIC</h3><p>CONCENTRIC</p></div>
+        <div class="score ignore">26<small>/100</small></div>
+      </header>
+      <div class="badge ignore">IGNORE</div>
+      <div class="flags"><span>BLOW_OFF_TOP</span><span>VERY_NEW</span></div>
+      <dl>
+        <div><dt>Price</dt><dd>$0.0001127</dd></div>
+        <div><dt>Liquidity</dt><dd>$24,223</dd></div>
+        <div><dt>Volume 24h</dt><dd>$2,255,251</dd></div>
+        <div><dt>Price 24h</dt><dd>340.9%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>32111 / 25059</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:26%"></i></div>
+        <b>0.26</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:20%"></i></div>
+        <b>0.20</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:20%"></i></div>
+        <b>0.20</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:56%"></i></div>
+        <b>0.56</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=26 · vetoed by hard risk flag(s): BLOW_OFF_TOP</p>
+    </article>
+    <article class="card">
+      <header>
+        <div><h3>FAUCAT</h3><p>FAUCAT</p></div>
+        <div class="score ignore">26<small>/100</small></div>
+      </header>
+      <div class="badge ignore">IGNORE</div>
+      <div class="flags"><span>BLOW_OFF_TOP</span><span>VERY_NEW</span></div>
+      <dl>
+        <div><dt>Price</dt><dd>$0.00006855</dd></div>
+        <div><dt>Liquidity</dt><dd>$20,050</dd></div>
+        <div><dt>Volume 24h</dt><dd>$2,586,674</dd></div>
+        <div><dt>Price 24h</dt><dd>187.5%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>61617 / 55902</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:23%"></i></div>
+        <b>0.23</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:26%"></i></div>
+        <b>0.26</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:20%"></i></div>
+        <b>0.20</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:52%"></i></div>
+        <b>0.52</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=26 · vetoed by hard risk flag(s): BLOW_OFF_TOP</p>
+    </article>
+    <article class="card">
+      <header>
+        <div><h3>MERKLE</h3><p>MERKLE</p></div>
+        <div class="score ignore">25<small>/100</small></div>
+      </header>
+      <div class="badge ignore">IGNORE</div>
+      
+      <dl>
+        <div><dt>Price</dt><dd>$0.00005157</dd></div>
+        <div><dt>Liquidity</dt><dd>$15,394</dd></div>
+        <div><dt>Volume 24h</dt><dd>$125,959</dd></div>
+        <div><dt>Price 24h</dt><dd>-30.5%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>5364 / 5138</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:19%"></i></div>
+        <b>0.19</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:51%"></i></div>
+        <b>0.51</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:51%"></i></div>
+        <b>0.51</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=25 · below watch threshold</p>
+    </article>
+    <article class="card">
+      <header>
+        <div><h3>PULSE</h3><p>PULSE</p></div>
+        <div class="score ignore">20<small>/100</small></div>
+      </header>
+      <div class="badge ignore">IGNORE</div>
+      <div class="flags"><span>LOW_LIQUIDITY</span><span>VERY_NEW</span></div>
+      <dl>
+        <div><dt>Price</dt><dd>$0.000005877</dd></div>
+        <div><dt>Liquidity</dt><dd>$4,302</dd></div>
+        <div><dt>Volume 24h</dt><dd>$871,750</dd></div>
+        <div><dt>Price 24h</dt><dd>-71.8%</dd></div>
+        <div><dt>Buys / Sells</dt><dd>42295 / 14147</dd></div>
+        <div><dt>Holders</dt><dd>unknown</dd></div>
+      </dl>
+      
+        <div class="comp"><span>liquidity 22%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>volumeMomentum 20%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>priceMomentum 16%</span>
+        <div class="bar"><i style="width:0%"></i></div>
+        <b>0.00</b></div>
+        <div class="comp"><span>maturity 16%</span>
+        <div class="bar"><i style="width:20%"></i></div>
+        <b>0.20</b></div>
+        <div class="comp"><span>buyPressure 14%</span>
+        <div class="bar"><i style="width:75%"></i></div>
+        <b>0.75</b></div>
+        <div class="comp"><span>holders 12%</span>
+        <div class="bar"><i style="width:50%"></i></div>
+        <b>0.50</b></div>
+      <p class="reasons">score=20 · vetoed by hard risk flag(s): LOW_LIQUIDITY</p>
+    </article></div>
+  <h2>Devnet actions</h2>
+  <table><tr><th>Action</th><th>Token</th><th>Size</th><th>Cluster</th><th>Signature</th></tr><tr><td>PAPER_BUY</td><td>AgenC</td>
+          <td>$250 paper</td><td>devnet (simulated)</td>
+          <td class="mono">d356b9cb476710dd…</td></tr></table>
+  <h2>Audit trail (SHA-256 hash chain)</h2>
+  <table><tr><th>#</th><th>Kind</th><th>Hash</th><th>Prev</th></tr><tr><td>1</td><td>poll</td>
+      <td class="mono">9f6b108e528a…</td>
+      <td class="mono">GENESIS…</td></tr><tr><td>2</td><td>score</td>
+      <td class="mono">6226b6d3dbea…</td>
+      <td class="mono">9f6b108e528a…</td></tr><tr><td>3</td><td>decision</td>
+      <td class="mono">bf4230e1f24c…</td>
+      <td class="mono">6226b6d3dbea…</td></tr><tr><td>4</td><td>score</td>
+      <td class="mono">672d4c25e90b…</td>
+      <td class="mono">bf4230e1f24c…</td></tr><tr><td>5</td><td>decision</td>
+      <td class="mono">f9d1cc5023e3…</td>
+      <td class="mono">672d4c25e90b…</td></tr><tr><td>6</td><td>score</td>
+      <td class="mono">26ab68a6f3c4…</td>
+      <td class="mono">f9d1cc5023e3…</td></tr><tr><td>7</td><td>decision</td>
+      <td class="mono">05a69fb6a01c…</td>
+      <td class="mono">26ab68a6f3c4…</td></tr><tr><td>8</td><td>score</td>
+      <td class="mono">ddee0bed2057…</td>
+      <td class="mono">05a69fb6a01c…</td></tr><tr><td>9</td><td>decision</td>
+      <td class="mono">61e3f42548c5…</td>
+      <td class="mono">ddee0bed2057…</td></tr><tr><td>10</td><td>score</td>
+      <td class="mono">296883ca11b0…</td>
+      <td class="mono">61e3f42548c5…</td></tr><tr><td>11</td><td>decision</td>
+      <td class="mono">90b22c47b108…</td>
+      <td class="mono">296883ca11b0…</td></tr><tr><td>12</td><td>score</td>
+      <td class="mono">98e3c9bb8040…</td>
+      <td class="mono">90b22c47b108…</td></tr><tr><td>13</td><td>decision</td>
+      <td class="mono">781c79846732…</td>
+      <td class="mono">98e3c9bb8040…</td></tr><tr><td>14</td><td>score</td>
+      <td class="mono">e50a04c86b1a…</td>
+      <td class="mono">781c79846732…</td></tr><tr><td>15</td><td>decision</td>
+      <td class="mono">a7aac2b34ef0…</td>
+      <td class="mono">e50a04c86b1a…</td></tr><tr><td>16</td><td>score</td>
+      <td class="mono">f646180d988f…</td>
+      <td class="mono">a7aac2b34ef0…</td></tr><tr><td>17</td><td>decision</td>
+      <td class="mono">ecc0a6841a9f…</td>
+      <td class="mono">f646180d988f…</td></tr><tr><td>18</td><td>score</td>
+      <td class="mono">38814a802f9d…</td>
+      <td class="mono">ecc0a6841a9f…</td></tr><tr><td>19</td><td>decision</td>
+      <td class="mono">fbe23f87ade3…</td>
+      <td class="mono">38814a802f9d…</td></tr><tr><td>20</td><td>score</td>
+      <td class="mono">dc059c82bc6b…</td>
+      <td class="mono">fbe23f87ade3…</td></tr><tr><td>21</td><td>decision</td>
+      <td class="mono">c07490b1102c…</td>
+      <td class="mono">dc059c82bc6b…</td></tr><tr><td>22</td><td>score</td>
+      <td class="mono">e210e2c57ac8…</td>
+      <td class="mono">c07490b1102c…</td></tr><tr><td>23</td><td>decision</td>
+      <td class="mono">98d4d7328d06…</td>
+      <td class="mono">e210e2c57ac8…</td></tr><tr><td>24</td><td>score</td>
+      <td class="mono">6c40281e575c…</td>
+      <td class="mono">98d4d7328d06…</td></tr><tr><td>25</td><td>decision</td>
+      <td class="mono">548aa2043b4d…</td>
+      <td class="mono">6c40281e575c…</td></tr><tr><td>26</td><td>score</td>
+      <td class="mono">bb7d9011ef3c…</td>
+      <td class="mono">548aa2043b4d…</td></tr><tr><td>27</td><td>decision</td>
+      <td class="mono">99050faf9788…</td>
+      <td class="mono">bb7d9011ef3c…</td></tr><tr><td>28</td><td>score</td>
+      <td class="mono">f47dabd09bca…</td>
+      <td class="mono">99050faf9788…</td></tr><tr><td>29</td><td>decision</td>
+      <td class="mono">96aa668ce9b3…</td>
+      <td class="mono">f47dabd09bca…</td></tr><tr><td>30</td><td>score</td>
+      <td class="mono">649fa741e8a2…</td>
+      <td class="mono">96aa668ce9b3…</td></tr><tr><td>31</td><td>decision</td>
+      <td class="mono">27b07f73324c…</td>
+      <td class="mono">649fa741e8a2…</td></tr><tr><td>32</td><td>action</td>
+      <td class="mono">7402e1ebbeab…</td>
+      <td class="mono">27b07f73324c…</td></tr><tr><td>33</td><td>score</td>
+      <td class="mono">7c5646ce77f0…</td>
+      <td class="mono">7402e1ebbeab…</td></tr><tr><td>34</td><td>decision</td>
+      <td class="mono">615a55300d15…</td>
+      <td class="mono">7c5646ce77f0…</td></tr><tr><td>35</td><td>score</td>
+      <td class="mono">d36923d4ccf4…</td>
+      <td class="mono">615a55300d15…</td></tr><tr><td>36</td><td>decision</td>
+      <td class="mono">524d4acafbfa…</td>
+      <td class="mono">d36923d4ccf4…</td></tr><tr><td>37</td><td>score</td>
+      <td class="mono">05b9c79ac6df…</td>
+      <td class="mono">524d4acafbfa…</td></tr><tr><td>38</td><td>decision</td>
+      <td class="mono">8e0392da3d22…</td>
+      <td class="mono">05b9c79ac6df…</td></tr><tr><td>39</td><td>score</td>
+      <td class="mono">e186fdb22b54…</td>
+      <td class="mono">8e0392da3d22…</td></tr><tr><td>40</td><td>decision</td>
+      <td class="mono">9d4f232372c3…</td>
+      <td class="mono">e186fdb22b54…</td></tr><tr><td>41</td><td>score</td>
+      <td class="mono">78530d844a6b…</td>
+      <td class="mono">9d4f232372c3…</td></tr><tr><td>42</td><td>decision</td>
+      <td class="mono">4f66c6ac912e…</td>
+      <td class="mono">78530d844a6b…</td></tr></table>
+  <footer>Safety: Solana devnet only — paper positions, no real funds, config refuses any non-devnet cluster. Scores are computed in code from CoinGecko signals; no LLM decides trades. Hard vetoes: liquidity &lt; $10k, 24h pump &gt; +180%.</footer>
+</main></body></html>
